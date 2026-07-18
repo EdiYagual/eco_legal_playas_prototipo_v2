@@ -1,0 +1,399 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Inter:wght@400;500&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --eco-green: #0F6E56;
+    --eco-green-light: #E1F5EE;
+    --eco-green-mid: #1D9E75;
+    --eco-amber: #BA7517;
+    --eco-teal-dark: #085041;
+  }
+  .logo { display: flex; align-items: center; gap: 8px; }
+  .logo-mark { width: 32px; height: 32px; background: var(--eco-green); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+  .logo-wordmark { display: flex; flex-direction: column; line-height: 1.1; }
+  .logo-wordmark span:first-child { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 600; color: var(--eco-green); }
+  .logo-wordmark span:last-child { font-size: 10px; font-weight: 500; color: var(--text-muted); letter-spacing: 0.06em; text-transform: uppercase; }
+  .section-label { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.75rem; padding-left: 2px; }
+
+  /* LANDING */
+  .landing { background: var(--surface-2); border: 0.5px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 1.5rem; }
+  .lp-nav { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.5rem; border-bottom: 0.5px solid var(--border); }
+  .lp-nav-links { display: flex; gap: 1.5rem; align-items: center; }
+  .lp-nav-links a { font-size: 13px; color: var(--text-secondary); text-decoration: none; cursor: default; }
+  .lp-nav-cta { background: var(--eco-green); color: #fff; font-size: 13px; font-weight: 500; padding: 7px 16px; border-radius: var(--radius); border: none; cursor: pointer; }
+
+  .lp-hero { padding: 2.5rem 1.5rem 2rem; background: #E1F5EE; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
+  .lp-hero-badge { display: inline-flex; align-items: center; gap: 6px; background: #fff; color: var(--eco-teal-dark); font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: 100px; margin-bottom: 1rem; border: 0.5px solid #9FE1CB; }
+  .lp-hero h1 { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 600; color: var(--text-primary); line-height: 1.3; margin-bottom: 0.75rem; }
+  .lp-hero h1 em { color: var(--eco-green); font-style: normal; }
+  .lp-hero p { font-size: 14px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1.25rem; }
+  .lp-hero-btns { display: flex; gap: 10px; }
+  .btn-primary { background: var(--eco-green); color: #fff; font-size: 13px; font-weight: 500; padding: 10px 20px; border-radius: var(--radius); border: none; cursor: pointer; }
+  .btn-secondary { background: transparent; color: var(--eco-green); font-size: 13px; font-weight: 500; padding: 10px 20px; border-radius: var(--radius); border: 1px solid var(--eco-green); cursor: pointer; }
+
+  .lp-hero-visual { background: var(--surface-2); border: 0.5px solid var(--border); border-radius: 12px; padding: 1.25rem; }
+  .lp-hero-visual-title { font-size: 12px; font-weight: 500; color: var(--text-muted); margin-bottom: 0.75rem; }
+  .permit-item { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: var(--radius); margin-bottom: 6px; font-size: 12px; }
+  .permit-item.ok { background: #E1F5EE; }
+  .permit-item.warn { background: #FAEEDA; }
+  .permit-item.alert { background: #FCEBEB; }
+  .permit-name { color: var(--text-primary); font-weight: 500; }
+  .permit-date { color: var(--text-secondary); font-size: 11px; }
+  .badge-ok { background: #0F6E56; color: #fff; font-size: 10px; padding: 2px 8px; border-radius: 100px; }
+  .badge-warn { background: #BA7517; color: #fff; font-size: 10px; padding: 2px 8px; border-radius: 100px; }
+  .badge-alert { background: #A32D2D; color: #fff; font-size: 10px; padding: 2px 8px; border-radius: 100px; }
+
+  .lp-stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 0.5px solid var(--border); }
+  .lp-stat { padding: 1rem 1.5rem; text-align: center; border-right: 0.5px solid var(--border); }
+  .lp-stat:last-child { border-right: none; }
+  .lp-stat-num { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 600; color: var(--eco-green); display: block; }
+  .lp-stat-label { font-size: 12px; color: var(--text-secondary); line-height: 1.4; }
+
+  .lp-planes { padding: 1.5rem; border-top: 0.5px solid var(--border); }
+  .planes-title { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 500; color: var(--text-primary); margin-bottom: 0.5rem; text-align: center; }
+  .planes-sub { font-size: 12px; color: var(--text-muted); text-align: center; margin-bottom: 1rem; }
+  .planes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .plan-card { border: 0.5px solid var(--border); border-radius: 12px; padding: 1rem; background: var(--surface-1); }
+  .plan-card.featured { border: 2px solid var(--eco-green); background: var(--surface-2); }
+  .plan-badge { background: var(--eco-green-light); color: var(--eco-teal-dark); font-size: 10px; font-weight: 500; padding: 3px 8px; border-radius: 100px; display: inline-block; margin-bottom: 8px; }
+  .plan-name { font-size: 14px; font-weight: 500; color: var(--text-primary); margin-bottom: 2px; }
+  .plan-price { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 600; color: var(--eco-green); margin-bottom: 2px; }
+  .plan-price span { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 400; color: var(--text-muted); }
+  .plan-equiv { font-size: 10px; color: var(--text-muted); margin-bottom: 6px; }
+  .plan-desc { font-size: 11px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 0.75rem; }
+  .plan-feature { display: flex; align-items: flex-start; gap: 6px; font-size: 11px; color: var(--text-secondary); margin-bottom: 4px; }
+  .plan-feature i { color: var(--eco-green); font-size: 13px; margin-top: 1px; flex-shrink: 0; }
+  .plan-btn { width: 100%; padding: 8px; border-radius: var(--radius); font-size: 12px; font-weight: 500; border: none; cursor: pointer; margin-top: 0.75rem; background: var(--eco-green); color: #fff; }
+  .plan-btn.outline { background: transparent; border: 0.5px solid var(--eco-green); color: var(--eco-green); }
+
+  .lp-testim { padding: 1.25rem 1.5rem; border-top: 0.5px solid var(--border); display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .testim-card { background: var(--surface-1); border: 0.5px solid var(--border); border-radius: 12px; padding: 1rem; }
+  .testim-quote { font-size: 13px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0.75rem; font-style: italic; }
+  .testim-author { display: flex; align-items: center; gap: 8px; }
+  .testim-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--eco-green); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 500; color: #fff; flex-shrink: 0; }
+  .testim-name { font-size: 12px; font-weight: 500; color: var(--text-primary); }
+  .testim-role { font-size: 11px; color: var(--text-muted); }
+
+  /* MOBILE */
+  .mobile-frames { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start; margin-bottom: 1.5rem; }
+  .phone-frame { background: var(--surface-2); border: 0.5px solid var(--border-strong); border-radius: 20px; overflow: hidden; }
+  .phone-status { background: var(--eco-green); color: #fff; font-size: 10px; padding: 6px 12px; display: flex; justify-content: space-between; align-items: center; }
+  .app-header { background: var(--eco-green); padding: 12px; color: #fff; }
+  .app-header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .app-greeting { font-size: 11px; opacity: 0.8; }
+  .app-name { font-size: 14px; font-weight: 500; }
+  .app-score-box { background: rgba(255,255,255,0.15); border-radius: 8px; padding: 8px 10px; display: flex; align-items: center; gap: 8px; }
+  .app-score-num { font-size: 22px; font-weight: 600; color: #fff; line-height: 1; }
+  .app-score-label { font-size: 10px; opacity: 0.85; line-height: 1.4; }
+  .app-body { padding: 10px 12px; }
+  .app-section-title { font-size: 11px; font-weight: 500; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+  .app-permit-row { display: flex; align-items: center; padding: 7px 9px; border-radius: 8px; margin-bottom: 5px; font-size: 11px; }
+  .app-permit-row.ok { background: #E1F5EE; }
+  .app-permit-row.warn { background: #FAEEDA; }
+  .app-permit-row.alert { background: #FCEBEB; }
+  .app-permit-name { font-weight: 500; color: var(--text-primary); }
+  .app-permit-date { color: var(--text-muted); font-size: 10px; }
+  .dot-ok { width:7px; height:7px; border-radius:50%; background:#0F6E56; flex-shrink:0; margin-right:6px; }
+  .dot-warn { width:7px; height:7px; border-radius:50%; background:#BA7517; flex-shrink:0; margin-right:6px; }
+  .dot-alert { width:7px; height:7px; border-radius:50%; background:#A32D2D; flex-shrink:0; margin-right:6px; }
+  .app-nav { display: flex; border-top: 0.5px solid var(--border); padding: 8px 0 4px; }
+  .app-nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 9px; color: var(--text-muted); }
+  .app-nav-item.active { color: var(--eco-green); }
+  .app-nav-item i { font-size: 18px; }
+
+  .alert-header { background: var(--eco-green); padding: 12px; color: #fff; }
+  .alert-header-title { font-size: 14px; font-weight: 500; margin-bottom: 2px; }
+  .alert-header-sub { font-size: 10px; opacity: 0.8; }
+  .alert-list { padding: 10px 12px; }
+  .alert-item { border-left: 3px solid; padding: 8px 10px; border-radius: 0 8px 8px 0; margin-bottom: 8px; background: var(--surface-1); }
+  .alert-item.urgent { border-color: #A32D2D; }
+  .alert-item.warn { border-color: #BA7517; }
+  .alert-item.info { border-color: var(--eco-green); }
+  .alert-tipo { font-size: 9px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 3px; }
+  .alert-item.urgent .alert-tipo { color: #A32D2D; }
+  .alert-item.warn .alert-tipo { color: #BA7517; }
+  .alert-item.info .alert-tipo { color: var(--eco-green); }
+  .alert-item-title { font-size: 11px; font-weight: 500; color: var(--text-primary); margin-bottom: 2px; }
+  .alert-item-body { font-size: 10px; color: var(--text-secondary); line-height: 1.4; margin-bottom: 4px; }
+  .alert-item-date { font-size: 9px; color: var(--text-muted); }
+
+  .subs-header { background: var(--eco-green); padding: 12px; color: #fff; }
+  .subs-header-title { font-size: 14px; font-weight: 500; margin-bottom: 2px; }
+  .subs-header-sub { font-size: 10px; opacity: 0.8; }
+  .subs-body { padding: 10px 12px; }
+  .subs-plan-card { border-radius: 10px; padding: 10px; margin-bottom: 8px; border: 0.5px solid var(--border); background: var(--surface-1); }
+  .subs-plan-card.active-plan { border: 1.5px solid var(--eco-green); background: #E1F5EE; }
+  .subs-plan-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px; }
+  .subs-plan-name { font-size: 12px; font-weight: 500; color: var(--text-primary); }
+  .subs-plan-price { font-size: 14px; font-weight: 600; color: var(--eco-green); }
+  .subs-plan-price span { font-size: 10px; font-weight: 400; color: var(--text-muted); }
+  .subs-plan-equiv { font-size: 9px; color: var(--text-muted); margin-bottom: 5px; text-align: right; }
+  .subs-plan-feature { font-size: 10px; color: var(--text-secondary); margin-bottom: 3px; display: flex; align-items: center; gap: 4px; }
+  .subs-plan-feature i { font-size: 12px; color: var(--eco-green); }
+  .subs-active-tag { background: var(--eco-green); color: #fff; font-size: 9px; padding: 2px 7px; border-radius: 100px; font-weight: 500; }
+  .subs-btn { width: 100%; padding: 9px; background: var(--eco-green); color: #fff; font-size: 12px; font-weight: 500; border: none; border-radius: var(--radius); cursor: pointer; margin-top: 4px; }
+  .subs-btn.outline { background: transparent; border: 0.5px solid var(--eco-green); color: var(--eco-green); }
+  .subs-support { display: flex; align-items: center; gap: 6px; padding: 8px 10px; background: var(--eco-green-light); border-radius: 8px; margin-top: 4px; }
+  .subs-support i { color: var(--eco-green); font-size: 16px; }
+  .subs-support-text { font-size: 10px; color: var(--eco-teal-dark); line-height: 1.4; }
+</style>
+
+<h2 class="sr-only">Prototipo actualizado v2 — Eco Legal Playas con planes anuales y lenguaje sencillo</h2>
+
+<div style="padding: 1.5rem 0;">
+
+  <p class="section-label">Landing page — vista de escritorio</p>
+  <div class="landing">
+
+    <nav class="lp-nav">
+      <div class="logo">
+        <div class="logo-mark">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M9 2C9 2 4 5 4 10C4 13.3 6.2 15.5 9 16C11.8 15.5 14 13.3 14 10C14 5 9 2 9 2Z" fill="white" opacity="0.9"/>
+            <path d="M9 6V11M7 9H11" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="logo-wordmark">
+          <span>Eco Legal Playas</span>
+          <span>Economista · Abogado · Playas</span>
+        </div>
+      </div>
+      <div class="lp-nav-links">
+        <a href="#">Servicio</a>
+        <a href="#">Planes</a>
+        <a href="#">Contacto</a>
+        <button class="lp-nav-cta">Suscribirme</button>
+      </div>
+    </nav>
+
+    <div class="lp-hero">
+      <div>
+        <div class="lp-hero-badge">
+          <i class="ti ti-shield-check" aria-hidden="true" style="font-size:12px;"></i>
+          Economista y abogado para tu negocio en Playas
+        </div>
+        <h1>Tu negocio en Playas, <em>seguro y sin multas</em></h1>
+        <p>Revisamos tus permisos, te avisamos antes de que venzan y te acompañamos cuando lo necesitas. Un economista y un abogado en uno, cerca de ti, a un precio justo.</p>
+        <div class="lp-hero-btns">
+          <button class="btn-primary">Suscribirme ahora</button>
+          <button class="btn-secondary">Ver planes</button>
+        </div>
+      </div>
+      <div class="lp-hero-visual">
+        <p class="lp-hero-visual-title">Estado de permisos — Hotel Costa Azul</p>
+        <div class="permit-item ok">
+          <div><div class="permit-name">Permiso de funcionamiento</div><div class="permit-date">Vence: 31 dic 2025</div></div>
+          <span class="badge-ok">Al día</span>
+        </div>
+        <div class="permit-item warn">
+          <div><div class="permit-name">Licencia de uso de suelo</div><div class="permit-date">Vence en 28 días</div></div>
+          <span class="badge-warn">Por vencer</span>
+        </div>
+        <div class="permit-item alert">
+          <div><div class="permit-name">Registro ambiental municipal</div><div class="permit-date">Vencido — requiere acción</div></div>
+          <span class="badge-alert">Urgente</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="lp-stats">
+      <div class="lp-stat">
+        <span class="lp-stat-num">73/100</span>
+        <span class="lp-stat-label">Índice de afectación ambiental del sector turístico (INEC 2026)</span>
+      </div>
+      <div class="lp-stat">
+        <span class="lp-stat-num">76%</span>
+        <span class="lp-stat-label">de pequeños negocios no gestiona bien la normativa ambiental</span>
+      </div>
+      <div class="lp-stat">
+        <span class="lp-stat-num">$0</span>
+        <span class="lp-stat-label">servicios similares disponibles en el Cantón Playas hoy</span>
+      </div>
+    </div>
+
+    <div class="lp-planes">
+      <h2 class="planes-title">Elige tu plan anual</h2>
+      <p class="planes-sub">Un solo pago al año. Sin sorpresas. Menos que cualquier multa.</p>
+      <div class="planes-grid">
+
+        <div class="plan-card">
+          <div class="plan-name">Básico</div>
+          <div class="plan-price">$20 <span>/ año</span></div>
+          <div class="plan-equiv">Menos de $2 al mes</div>
+          <div class="plan-desc">Para negocios que quieren estar informados sin mayor compromiso.</div>
+          <div class="plan-feature"><i class="ti ti-check" aria-hidden="true"></i>Alertas de vencimientos de permisos</div>
+          <div class="plan-feature"><i class="ti ti-check" aria-hidden="true"></i>Guía digital de trámites municipales</div>
+          <div class="plan-feature"><i class="ti ti-check" aria-hidden="true"></i>Acceso al panel de seguimiento</div>
+          <button class="plan-btn outline">Comenzar</button>
+        </div>
+
+        <div class="plan-card featured">
+          <span class="plan-badge">Más popular</span>
+          <div class="plan-name">Estándar</div>
+          <div class="plan-price">$36 <span>/ año</span></div>
+          <div class="plan-equiv">Solo $3 al mes</div>
+          <div class="plan-desc">La opción completa para mantenerse al día con todos los permisos.</div>
+          <div class="plan-feature"><i class="ti ti-check" aria-hidden="true"></i>Todo lo del plan Básico</div>
+          <div class="plan-feature"><i class="ti ti-check" aria-hidden="true"></i>Revisión mensual del estado de permisos</div>
+          <div class="plan-feature"><i class="ti ti-check" aria-hidden="true"></i>Alertas con 30 días de anticipación</div>
+          <div class="plan-feature"><i class="ti ti-check" aria-hidden="true"></i>Resúmenes normativos en lenguaje simple</div>
+          <button class="plan-btn">Suscribirme</button>
+        </div>
+
+        <div class="plan-card">
+          <div class="plan-name">Premium</div>
+          <div class="plan-price">$60 <span>/ año</span></div>
+          <div class="plan-equiv">Solo $5 al mes</div>
+          <div class="plan-desc">Para negocios que quieren tener a alguien de confianza a quien llamar.</div>
+          <div class="plan-feature"><i class="ti ti-check" aria-hidden="true"></i>Todo lo del plan Estándar</div>
+          <div class="plan-feature"><i class="ti ti-check" aria-hidden="true"></i>Orientación directa vía WhatsApp</div>
+          <div class="plan-feature"><i class="ti ti-check" aria-hidden="true"></i>Prioridad de atención</div>
+          <button class="plan-btn outline">Comenzar</button>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="lp-testim">
+      <div class="testim-card">
+        <p class="testim-quote">"Antes vivía con el miedo de que me llegara una sanción y no saber ni por qué. Con Eco Legal Playas sé exactamente qué tengo que hacer y cuándo."</p>
+        <div class="testim-author">
+          <div class="testim-avatar">SB</div>
+          <div><div class="testim-name">Segundo Borbor Anzules</div><div class="testim-role">Propietario, Hotel Costa Azul · Malecón de Playas</div></div>
+        </div>
+      </div>
+      <div class="testim-card">
+        <p class="testim-quote">"Lo que más me ayudó fue entender que cumplir la normativa no es un gasto, es una inversión. Mi restaurante ya no tiene esa espada encima."</p>
+        <div class="testim-author">
+          <div class="testim-avatar">AM</div>
+          <div><div class="testim-name">Alexandra Mite Panchana</div><div class="testim-role">Administradora, Restaurante La Viagra Marina · Playas</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="section-label">App móvil — tres pantallas principales</p>
+  <div class="mobile-frames">
+
+    <!-- pantalla 1: dashboard -->
+    <div class="phone-frame">
+      <div class="phone-status"><span>9:41</span><span><i class="ti ti-wifi" aria-hidden="true" style="font-size:12px;"></i> <i class="ti ti-battery-2" aria-hidden="true" style="font-size:12px;"></i></span></div>
+      <div class="app-header">
+        <div class="app-header-top">
+          <div><div class="app-greeting">Buenos días,</div><div class="app-name">Hotel Costa Azul</div></div>
+          <div style="position:relative;">
+            <i class="ti ti-bell" aria-hidden="true" style="font-size:20px;color:#fff;"></i>
+            <div style="width:7px;height:7px;background:#FAC775;border-radius:50%;position:absolute;top:-1px;right:-1px;"></div>
+          </div>
+        </div>
+        <div class="app-score-box">
+          <div class="app-score-num">68</div>
+          <div class="app-score-label">Puntaje de cumplimiento<br><strong>Requiere atención</strong></div>
+        </div>
+      </div>
+      <div class="app-body">
+        <div class="app-section-title">Estado de permisos</div>
+        <div class="app-permit-row ok">
+          <div class="dot-ok"></div>
+          <div><div class="app-permit-name">Permiso de funcionamiento</div><div class="app-permit-date">Vence: 31 dic 2025</div></div>
+        </div>
+        <div class="app-permit-row warn">
+          <div class="dot-warn"></div>
+          <div><div class="app-permit-name">Licencia de uso de suelo</div><div class="app-permit-date">Vence en 28 días</div></div>
+        </div>
+        <div class="app-permit-row alert">
+          <div class="dot-alert"></div>
+          <div><div class="app-permit-name">Registro ambiental municipal</div><div class="app-permit-date">Vencido — actúa ahora</div></div>
+        </div>
+      </div>
+      <div class="app-nav">
+        <div class="app-nav-item active"><i class="ti ti-home" aria-hidden="true"></i>Inicio</div>
+        <div class="app-nav-item"><i class="ti ti-bell" aria-hidden="true"></i>Alertas</div>
+        <div class="app-nav-item"><i class="ti ti-file-text" aria-hidden="true"></i>Trámites</div>
+        <div class="app-nav-item"><i class="ti ti-user" aria-hidden="true"></i>Mi plan</div>
+      </div>
+    </div>
+
+    <!-- pantalla 2: alertas -->
+    <div class="phone-frame">
+      <div class="phone-status"><span>9:41</span><span><i class="ti ti-wifi" aria-hidden="true" style="font-size:12px;"></i> <i class="ti ti-battery-2" aria-hidden="true" style="font-size:12px;"></i></span></div>
+      <div class="alert-header">
+        <div class="alert-header-title">Centro de alertas</div>
+        <div class="alert-header-sub">3 notificaciones pendientes</div>
+      </div>
+      <div class="alert-list">
+        <div class="alert-item urgent">
+          <div class="alert-tipo">Urgente</div>
+          <div class="alert-item-title">Registro ambiental vencido</div>
+          <div class="alert-item-body">Tu registro ambiental caducó. El municipio puede sancionar. Te explicamos los pasos para regularizarlo.</div>
+          <div class="alert-item-date">Hoy, 08:15</div>
+        </div>
+        <div class="alert-item warn">
+          <div class="alert-tipo">Por vencer</div>
+          <div class="alert-item-title">Licencia de uso de suelo — 28 días</div>
+          <div class="alert-item-body">Inicia el proceso de renovación ante el GAD Playas antes del 25 de julio para evitar multas.</div>
+          <div class="alert-item-date">Ayer</div>
+        </div>
+        <div class="alert-item info">
+          <div class="alert-tipo">Novedad normativa</div>
+          <div class="alert-item-title">Nueva ordenanza de residuos</div>
+          <div class="alert-item-body">El GAD Playas actualizó los requisitos para manejo de basura en restaurantes. Resumen disponible.</div>
+          <div class="alert-item-date">Hace 3 días</div>
+        </div>
+      </div>
+      <div class="app-nav">
+        <div class="app-nav-item"><i class="ti ti-home" aria-hidden="true"></i>Inicio</div>
+        <div class="app-nav-item active"><i class="ti ti-bell" aria-hidden="true"></i>Alertas</div>
+        <div class="app-nav-item"><i class="ti ti-file-text" aria-hidden="true"></i>Trámites</div>
+        <div class="app-nav-item"><i class="ti ti-user" aria-hidden="true"></i>Mi plan</div>
+      </div>
+    </div>
+
+    <!-- pantalla 3: suscripción -->
+    <div class="phone-frame">
+      <div class="phone-status"><span>9:41</span><span><i class="ti ti-wifi" aria-hidden="true" style="font-size:12px;"></i> <i class="ti ti-battery-2" aria-hidden="true" style="font-size:12px;"></i></span></div>
+      <div class="subs-header">
+        <div class="subs-header-title">Mi suscripción anual</div>
+        <div class="subs-header-sub">Plan activo: Estándar</div>
+      </div>
+      <div class="subs-body">
+        <div class="subs-plan-card">
+          <div class="subs-plan-top"><div class="subs-plan-name">Básico</div><div class="subs-plan-price">$20 <span>/año</span></div></div>
+          <div class="subs-plan-equiv" style="text-align:left; margin-bottom:5px; font-size:9px; color:var(--text-muted);">Menos de $2 al mes</div>
+          <div class="subs-plan-feature"><i class="ti ti-check" aria-hidden="true"></i>Alertas de vencimientos</div>
+          <div class="subs-plan-feature"><i class="ti ti-check" aria-hidden="true"></i>Guía digital de trámites</div>
+          <button class="subs-btn outline">Cambiar a Básico</button>
+        </div>
+        <div class="subs-plan-card active-plan">
+          <div class="subs-plan-top">
+            <div><div class="subs-plan-name">Estándar</div><span class="subs-active-tag">Plan actual</span></div>
+            <div class="subs-plan-price">$36 <span>/año</span></div>
+          </div>
+          <div class="subs-plan-equiv" style="text-align:left; margin-bottom:5px; font-size:9px; color:var(--eco-teal-dark);">Solo $3 al mes</div>
+          <div class="subs-plan-feature"><i class="ti ti-check" aria-hidden="true"></i>Revisión mensual de permisos</div>
+          <div class="subs-plan-feature"><i class="ti ti-check" aria-hidden="true"></i>Alertas con 30 días de anticipo</div>
+        </div>
+        <div class="subs-plan-card">
+          <div class="subs-plan-top"><div class="subs-plan-name">Premium</div><div class="subs-plan-price">$60 <span>/año</span></div></div>
+          <div class="subs-plan-equiv" style="text-align:left; margin-bottom:5px; font-size:9px; color:var(--text-muted);">Solo $5 al mes</div>
+          <div class="subs-plan-feature"><i class="ti ti-check" aria-hidden="true"></i>Todo lo del Estándar</div>
+          <div class="subs-plan-feature"><i class="ti ti-check" aria-hidden="true"></i>Orientación directa por WhatsApp</div>
+          <button class="subs-btn">Subir a Premium</button>
+        </div>
+        <div class="subs-support">
+          <i class="ti ti-brand-whatsapp" aria-hidden="true"></i>
+          <div class="subs-support-text"><strong>¿Tienes una duda urgente?</strong><br>Escríbenos al WhatsApp de soporte.</div>
+        </div>
+      </div>
+      <div class="app-nav">
+        <div class="app-nav-item"><i class="ti ti-home" aria-hidden="true"></i>Inicio</div>
+        <div class="app-nav-item"><i class="ti ti-bell" aria-hidden="true"></i>Alertas</div>
+        <div class="app-nav-item"><i class="ti ti-file-text" aria-hidden="true"></i>Trámites</div>
+        <div class="app-nav-item active"><i class="ti ti-user" aria-hidden="true"></i>Mi plan</div>
+      </div>
+    </div>
+
+  </div>
+</div>
